@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0b;
+  --color-graphite: #161616;
+  --color-charcoal: #222222;
+  --color-steel: #2a2a2a;
+  --color-ember: #f2a900;
+  --color-flame: #ffbf3c;
+  --color-cream: #f5f5f5;
+  --color-mist: #a0a0a0;
+  --color-border-dark: #333333;
+  --color-sage: #3f5d3a;
+
+  /* Semantic aliases */
+  --color-primary: var(--color-ember);
+  --color-accent: var(--color-flame);
+  --color-text-secondary: var(--color-mist);
+  --color-border-glass: rgba(255, 255, 255, 0.06);
+
+  --navbar-h: clamp(3.5rem, calc(2.75rem + 2.5vw), 5rem);
+  --content-max: 160rem;
+  --page-gutter: clamp(1rem, calc(0.2rem + 4vw), 5rem);
+  --section-space: clamp(3rem, calc(1.5rem + 5vw), 7.5rem);
+
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.8s ease-out forwards;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+  --site-header-h: var(--navbar-h);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-[var(--color-ink)] text-[var(--color-cream)] antialiased;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  img,
+  svg,
+  video,
+  iframe {
+    max-inline-size: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: #111111;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .site-container {
+    width: min(100%, var(--content-max));
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" fill="none">
+  <g transform="translate(288, 12)">
+    <path d="M7 31 32 9l25 22" stroke="#F2A900" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 29v25h36V29" stroke="#F5F5F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 36.5h18M23 43h18M26 49.5h12" stroke="#F2A900" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="128" text-anchor="middle" font-family="'Bebas Neue', 'Arial Narrow', sans-serif" font-size="74" letter-spacing="8" fill="#F5F5F5">JSW</text>
+  <text x="320" y="160" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="14" fill="#F2A900">INSULATION</text>
+  <text x="320" y="188" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="4" fill="#F5F5F5" opacity="0.8">COMFORT IN ANY WEATHER</text>
+</svg>

@@ -1,0 +1,34 @@
+---
+interface Props {
+  href?: string;
+  compact?: boolean;
+}
+
+const { href, compact = false } = Astro.props;
+const Element = href ? 'a' : 'span';
+---
+
+<Element href={href} class:list={['brand-lockup', { 'brand-lockup--compact': compact }]}>
+  <img
+    src="/images/jsw-logo.webp"
+    alt="JSW Construction &amp; Foam Insulation"
+    width="480"
+    height="284"
+  />
+</Element>
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    width: var(--brand-width, clamp(7.5rem, 12vw, 11rem));
+  }
+
+  .brand-lockup--compact {
+    width: 6.25rem;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+</style>

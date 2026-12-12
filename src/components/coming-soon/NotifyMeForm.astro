@@ -1,0 +1,176 @@
+---
+---
+
+<form class="notify-form" data-notify-form>
+  <div class="notify-field">
+    <label class="sr-only" for="notify-email">Email address</label>
+    <input
+      id="notify-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+      placeholder="Enter your email address"
+      maxlength="254"
+      required
+    />
+    <button type="submit">Notify Me</button>
+  </div>
+
+  <div class="notify-hp" aria-hidden="true">
+    <label for="notify-website" aria-hidden="true">Leave this field empty</label>
+    <input id="notify-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  </div>
+
+  <p class="notify-status" data-notify-status aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-notify-form]').forEach((form) => {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const email = form.querySelector<HTMLInputElement>('input[type="email"]');
+    const status = form.querySelector<HTMLElement>('[data-notify-status]');
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+    if (!button || !email || !status) return;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!email.checkValidity()) {
+        email.reportValidity();
+        return;
+      }
+
+      const buttonLabel = button.textContent ?? 'Notify Me';
+      button.disabled = true;
+      button.textContent = 'Joining…';
+      status.textContent = '';
+      status.classList.remove('is-error');
+
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value, website: honeypot?.value ?? '' }),
+        });
+
+        const data = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+
+        if (!res.ok) {
+          throw new Error(data.error ?? 'Something went wrong. Please try again.');
+        }
+
+        status.textContent = data.message ?? "You're on the list. We'll be in touch soon.";
+        email.value = '';
+      } catch (error) {
+        status.classList.add('is-error');
+        status.textContent = error instanceof Error ? error.message : 'Something went wrong. Please try again.';
+      } finally {
+        button.disabled = false;
+        button.textContent = buttonLabel;
+      }
+    });
+  });
+</script>
+
+<style>
+  .notify-form {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .notify-field {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .notify-form input[type='email'] {
+    width: 100%;
+    min-width: 0;
+    min-height: 3.6rem;
+    padding: 0 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.4rem 0 0 0.4rem;
+    outline: 0;
+    background: rgba(17, 17, 17, 0.72);
+    color: var(--color-cream);
+    font-size: 0.95rem;
+  }
+
+  .notify-form input[type='email']::placeholder {
+    color: rgba(245, 245, 245, 0.58);
+  }
+
+  .notify-form input[type='email']:focus {
+    border-color: var(--color-ember);
+    box-shadow: 0 0 0 2px rgba(242, 169, 0, 0.15);
+  }
+
+  .notify-form button {
+    flex: none;
+    min-width: 10rem;
+    min-height: 3.6rem;
+    padding-inline: 1.35rem;
+    border: 1px solid var(--color-ember);
+    border-radius: 0 0.4rem 0.4rem 0;
+    background: var(--color-ember);
+    color: #111;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .notify-form button:hover,
+  .notify-form button:focus-visible {
+    background: var(--color-flame);
+  }
+
+  .notify-form button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+  }
+
+  .notify-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .notify-status {
+    margin: 0.45rem 0 0;
+    color: var(--color-ember);
+    font-size: 0.78rem;
+  }
+
+  .notify-status:empty {
+    margin: 0;
+  }
+
+  .notify-status.is-error {
+    color: #ff6b6b;
+  }
+
+  @media (max-width: 47.999rem) {
+    .notify-field {
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .notify-form input[type='email'],
+    .notify-form button {
+      min-height: 3.2rem;
+      border-radius: 0.4rem;
+    }
+
+    .notify-form button {
+      width: 100%;
+    }
+  }
+</style>

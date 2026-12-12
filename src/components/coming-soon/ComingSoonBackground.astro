@@ -1,0 +1,69 @@
+---
+interface Props {
+  image: string;
+}
+
+const { image } = Astro.props;
+---
+
+<div class="hero-background">
+  <img
+    src={image}
+    alt="Installer fitting fiberglass insulation between attic floor joists"
+    width="1600"
+    height="900"
+    fetchpriority="high"
+  />
+</div>
+
+<style>
+  .hero-background {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    background: var(--color-ink);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 67% center;
+  }
+
+  .hero-background::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background:
+      linear-gradient(90deg, rgb(8 7 5 / 0.88) 0%, rgb(8 7 5 / 0.72) 28%, rgb(8 7 5 / 0.4) 55%, rgb(8 7 5 / 0.06) 84%),
+      linear-gradient(180deg, rgb(8 7 5 / 0.25), transparent 38%, rgb(8 7 5 / 0.14) 63%, rgb(8 7 5 / 0.64));
+  }
+
+  @media (min-width: 48rem) and (max-width: 68rem) {
+    img {
+      object-position: 76% center;
+    }
+  }
+
+  @media (max-width: 47.999rem) {
+    .hero-background {
+      position: relative;
+      z-index: auto;
+      height: clamp(15rem, 49svh, 27rem);
+    }
+
+    img {
+      object-position: 94% center;
+    }
+
+    .hero-background::after {
+      background:
+        radial-gradient(ellipse at 0 0, rgb(8 7 5 / 0.58), transparent 56%),
+        linear-gradient(180deg, rgb(8 7 5 / 0.52) 0%, transparent 33%, rgb(8 7 5 / 0.08) 58%, var(--color-ink) 100%),
+        linear-gradient(90deg, rgb(8 7 5 / 0.2), transparent 50%);
+    }
+  }
+</style>

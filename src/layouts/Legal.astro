@@ -1,0 +1,179 @@
+---
+import Base from './Base.astro';
+import BrandLockup from '../components/coming-soon/BrandLockup.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated?: string;
+}
+
+const { title, description, updated = 'December 2026' } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class="legal-page">
+    <header class="legal-header">
+      <BrandLockup href="/" compact />
+      <a href="/" class="back-link">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Back to home
+      </a>
+    </header>
+
+    <main class="legal-main">
+      <div class="legal-inner">
+        <p class="eyebrow">JSW Insulation</p>
+        <h1>{title}</h1>
+        <p class="updated">Last updated {updated}</p>
+        <div class="legal-content">
+          <slot />
+        </div>
+      </div>
+    </main>
+
+    <SiteFooter />
+  </div>
+</Base>
+
+<style>
+  .legal-page {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(240, 120, 24, 0.12), transparent 42%),
+      var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  .legal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: min(100% - 3rem, 94rem);
+    margin-inline: auto;
+    padding-block: clamp(1.15rem, 3vw, 1.9rem);
+    border-bottom: 1px solid rgba(246, 242, 233, 0.1);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-cream);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .back-link svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-ember);
+  }
+
+  .back-link:hover,
+  .back-link:focus-visible {
+    color: var(--color-ember);
+  }
+
+  .legal-main {
+    flex: 1;
+    width: 100%;
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .legal-inner {
+    width: min(100% - 3rem, 48rem);
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.85rem;
+    color: var(--color-ember);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 4.25rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .updated {
+    margin: 1rem 0 0;
+    color: var(--color-mist);
+    font-size: 0.82rem;
+  }
+
+  .legal-content {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    color: rgba(246, 242, 233, 0.78);
+    font-size: clamp(0.95rem, 1.1vw, 1.02rem);
+    line-height: 1.75;
+  }
+
+  .legal-content :global(h2) {
+    margin: 2.2rem 0 0.7rem;
+    color: var(--color-cream);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .legal-content :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .legal-content :global(p) {
+    margin: 0 0 1.1rem;
+  }
+
+  .legal-content :global(ul) {
+    margin: 0 0 1.1rem;
+    padding-left: 1.2rem;
+  }
+
+  .legal-content :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .legal-content :global(a) {
+    color: var(--color-flame);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal-content :global(strong) {
+    color: var(--color-cream);
+    font-weight: 600;
+  }
+
+  @media (max-width: 47.999rem) {
+    .legal-header {
+      width: min(100% - 2rem, 94rem);
+    }
+
+    .legal-inner {
+      width: min(100% - 2rem, 48rem);
+    }
+  }
+</style>

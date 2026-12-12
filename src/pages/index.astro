@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import ComingSoonHero from '../components/coming-soon/ComingSoonHero.astro';
+
+const heroImage = '/images/hero-coming-soon.webp';
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: 'JSW Construction & Foam Insulation, Inc.',
+  alternateName: 'JSW Insulation',
+  description:
+    'Locally owned insulation contractor specializing in spray foam, blown-in, and pole barn insulation for homes and businesses across Northern Michigan.',
+  slogan: 'Comfort in any weather',
+  url: 'https://www.jswinsulation.com',
+  telephone: '+1-231-920-5777',
+  email: 'jswfoam@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Leroy',
+    addressRegion: 'MI',
+    postalCode: '49655',
+    addressCountry: 'US',
+  },
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Northern Michigan',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+  ],
+};
+---
+
+<Base
+  title="Coming Soon"
+  description="Our new website is under construction. Spray foam, blown-in, and pole barn insulation from JSW Insulation in Leroy, Michigan."
+  image={heroImage}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+
+  <ComingSoonHero image={heroImage} telephone={businessSchema.telephone} email={businessSchema.email} />
+</Base>

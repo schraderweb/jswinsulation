@@ -1,0 +1,17 @@
+{
+  "name": "JSW Insulation",
+  "short_name": "JSW Insulation",
+  "description": "Spray foam, blown-in, and pole barn insulation for Northern Michigan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0B",
+  "theme_color": "#0B0B0B",
+  "icons": [
+    {
+      "src": "/jsw-favicon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ const client = createClient({ url, authToken });
 
 try {
   await client.executeMultiple(schema);
-  console.log('✔ JSW Insulation database is ready (subscribers table + index).');
+  console.log('✔ JSW Insulation database is ready (subscribers + estimate_requests).');
 } finally {
   client.close();
 }

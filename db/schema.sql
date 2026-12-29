@@ -1,4 +1,4 @@
--- JSW Insulation — coming-soon notification list
+-- JSW Insulation — website database
 -- Run with: npm run db:init
 
 CREATE TABLE IF NOT EXISTS subscribers (
@@ -9,3 +9,15 @@ CREATE TABLE IF NOT EXISTS subscribers (
 );
 
 CREATE INDEX IF NOT EXISTS subscribers_created_at_idx ON subscribers (created_at);
+
+-- Estimate requests from the home page form
+CREATE TABLE IF NOT EXISTS estimate_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  email TEXT NOT NULL DEFAULT '',
+  town TEXT NOT NULL,
+  project_type TEXT NOT NULL,
+  message TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);

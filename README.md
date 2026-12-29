@@ -7,6 +7,8 @@ The coming-soon site for **JSW Construction & Foam Insulation, Inc.** of Leroy, 
 ## What's included
 
 - Coming-soon homepage with a full-width client photo, gradient overlay, service highlights, and direct contact links
+- Full home page at `/home`: unlinked and `noindex` until it replaces coming-soon at `/`
+- Estimate request form on `/home`, saved to Turso and emailed through Resend
 - Launch signup form with duplicate protection and a honeypot
 - Subscriber storage in **Turso** (libSQL)
 - New-subscriber email notifications through **Resend**
@@ -75,7 +77,7 @@ Put the URL and token into `.env`, then create the table:
 npm run db:init
 ```
 
-That runs `db/schema.sql` and creates:
+That runs `db/schema.sql`, which is safe to re-run on an existing database. It creates `estimate_requests` (home page form) and:
 
 ```sql
 CREATE TABLE subscribers (
@@ -140,7 +142,7 @@ vercel --prod
 
 - Hero image: `public/images/hero-coming-soon.webp` — the client-provided insulation photo, cropped/compressed to 1600×900 WebP. The JPEG source is kept at `originals/hero-client-photo.jpg`. If a higher-resolution version arrives, replace both and keep the 16:9 crop.
 - `IMAGE_PROMPTS.md` has image-generation prompts and art direction notes for future marketing images.
-- Client photos for the Home page are still pending.
+- Home page images are in `src/assets/home/`. `hero-spray`, `foam-texture` and every `svc-*` file are AI-generated stand-ins until the client sends real photos.
 - Phone, email, area, and hours are from public business listings — confirm with the client before launch.
 - Privacy and Terms copy is starter language; have the client review it.
 - Brand name used in the design: **JSW Insulation**; legal name in the footer: **JSW Construction & Foam Insulation, Inc.**
@@ -153,6 +155,9 @@ scripts/init-db.mjs              Creates the schema from .env
 src/layouts/Base.astro           SEO, fonts, metadata, head slot
 src/layouts/Legal.astro          Privacy/Terms shell
 src/pages/index.astro            Coming-soon page + LocalBusiness JSON-LD
+src/pages/home.astro             Full home page (preview at /home)
+src/pages/api/estimate.ts        Validate → Turso + Resend notification
+src/lib/server.ts                Shared env, database and email helpers
 src/pages/api/subscribe.ts       Validate → Turso → Resend notification
 src/components/coming-soon/      Hero, background, type, features, form, panel
 src/components/layout/           Shared footer

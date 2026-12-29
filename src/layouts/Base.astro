@@ -5,12 +5,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'JSW Insulation',
   description = 'Spray foam, blown-in, and pole barn insulation for Northern Michigan. JSW Insulation is a locally owned insulation contractor based in Leroy, MI.',
   image = '/images/hero-coming-soon.webp',
+  noindex = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://www.jswinsulation.com');
@@ -27,7 +29,7 @@ const pageUrl = new URL(Astro.url.pathname, site);
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0B0B0B" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={pageTitle} />

@@ -1,46 +1,9 @@
 import type { APIRoute } from 'astro';
-import { getSecret } from 'astro:env/server';
-import { createClient } from '@libsql/client';
+import { escapeHtml, getEnv, json, openDatabase, sendOwnerEmail } from '../../lib/server';
 
 export const prerender = false;
 
-function getEnv(name: string): string | undefined {
-  const value = getSecret(name);
-  return value && value.trim() ? value.trim() : undefined;
-}
-
-function json(body: Record<string, unknown>, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'Content-Type': 'application/json',
-      'Cache-Control': 'no-store',
-    },
-  });
-}
-
-const HTML_ESCAPES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-};
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => HTML_ESCAPES[character] ?? character);
-}
-
 async function notifyOwner(email: string) {
-  const apiKey = getEnv('RESEND_API_KEY');
-  if (!apiKey) {
-    console.info('[subscribe] RESEND_API_KEY is not set — subscriber saved without a notification email.');
-    return;
-  }
-
-  const recipients = getEnv('TO_EMAILS')?.split(',').map((email) => email.trim()).filter(Boolean);
-  const to = recipients?.length ? recipients : [getEnv('NOTIFY_EMAIL') ?? 'jswfoam@gmail.com'];
-  const from = getEnv('FROM_EMAIL') ?? getEnv('RESEND_FROM_EMAIL') ?? 'JSW Insulation <onboarding@resend.dev>';
   const siteUrl = getEnv('PUBLIC_SITE_URL') ?? 'https://www.jswinsulation.com';
   const safeEmail = escapeHtml(email);
   const signedUpAt = new Intl.DateTimeFormat('en-US', {
@@ -110,41 +73,10 @@ async function notifyOwner(email: string) {
   </body>
 </html>`;
 
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from,
-      to,
-      subject: `New website subscriber: ${email}`,
-      reply_to: email,
-      text,
-      html,
-    }),
-  });
-
-  if (!response.ok) {
-    let detail = '';
-    try {
-      detail = await response.text();
-    } catch {
-      detail = 'No response body';
-    }
-    console.error(`[subscribe] Resend notification failed (${response.status}): ${detail}`);
-  }
+  await sendOwnerEmail({ subject: `New website subscriber: ${email}`, replyTo: email, text, html });
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  const tursoUrl = getEnv('TURSO_URL') ?? getEnv('TURSO_DATABASE_URL');
-  const tursoToken = getEnv('TURSO_AUTH_TOKEN');
-
-  if (!tursoUrl || !tursoToken) {
-    return json({ error: 'Subscription service is not configured yet. Please call us instead.' }, 503);
-  }
-
   let email = '';
   let website = '';
 
@@ -168,7 +100,10 @@ export const POST: APIRoute = async ({ request }) => {
   let inserted = 0;
 
   try {
-    const client = createClient({ url: tursoUrl, authToken: tursoToken });
+    const client = openDatabase();
+    if (!client) {
+      return json({ error: 'Subscription service is not configured yet. Please call us instead.' }, 503);
+    }
 
     try {
       const result = await client.execute({

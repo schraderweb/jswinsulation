@@ -1,0 +1,648 @@
+---
+import { Font, Image, getImage } from "astro:assets";
+import barnGable from "../assets/home/barn-gable.jpg";
+import barnTrusses from "../assets/home/barn-trusses.jpg";
+import barnWide from "../assets/home/barn-wide.jpg";
+import foamTexture from "../assets/home/foam-texture.jpg";
+import heroSpray from "../assets/home/hero-spray.jpg";
+import houseFraming from "../assets/home/house-framing.jpg";
+import logoDark from "../assets/home/logo-dark.png";
+import logoWhite from "../assets/home/logo-white.png";
+import openBay from "../assets/home/open-bay.jpg";
+import shopInterior from "../assets/home/shop-interior.jpg";
+import spraying from "../assets/home/spraying.jpg";
+// AI-generated stand-ins (Codex), swap for real job photos when the client sends them
+import svcBasement from "../assets/home/svc-basement.jpg";
+import svcCellulose from "../assets/home/svc-cellulose.jpg";
+import svcCrawlspace from "../assets/home/svc-crawlspace.jpg";
+import svcNewHome from "../assets/home/svc-new-home.jpg";
+import svcWalls from "../assets/home/svc-walls.jpg";
+import svcRockwool from "../assets/home/svc-rockwool.jpg";
+import svcRoof from "../assets/home/svc-roof.jpg";
+
+// Copy follows the client's "JSW Insulation Coming Soon Page" doc (Dec 2026): insulation only, no concrete or construction.
+// Held back until Joshua confirms: street address, years in business, hours, reviews, savings claims.
+const name = "JSW Foam Insulation Inc.";
+const phone = { display: "(231) 920-5777", tel: "+12319205777" };
+const email = "jswfoam@gmail.com";
+const facebook = "https://www.facebook.com/profile.php?id=61561305614764";
+const googleProfile = "https://share.google/gdshpI8bFSMdiamRi";
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL((await getImage({ src: heroSpray, width: 1200, format: "jpg" })).src, Astro.site).href;
+const title = "Spray Foam Insulation in Michigan | JSW Insulation";
+const description =
+  "Family-owned spray foam and batt insulation for homes, pole barns, shops and commercial buildings across Michigan. Open cell, closed cell, Rockwool and EPDM roof resurfacing. Call (231) 920-5777.";
+
+const nav = [
+  { label: "Services", href: "#services" },
+  { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#estimate" },
+];
+
+// Towns the owner listed from memory; he also serves the rest of Michigan
+const towns = ["Cadillac", "Big Rapids", "Ludington", "McBain", "Tustin", "Lakeview", "Greenville", "Sparta", "Rockford", "Grand Rapids"];
+
+// One smooth wave for section edges; the hero gets two offset copies for depth
+const wave = "M0 0H1440V22C1200 44 960 0 720 22S240 44 0 22Z";
+const waveAlt = "M0 0H1440V30C1140 2 900 46 600 26S180 4 0 30Z";
+// Still photo seen through the wave strips as the page scrolls past it
+const depthBg = (await getImage({ src: foamTexture, width: 1600, format: "webp", quality: 70 })).src;
+
+// R-values are typical industry figures per inch, not a JSW guarantee
+const foamTypes = [
+  { swatch: "open", title: "Open cell foam", body: "Soft, expanding foam that fills every gap and quiets sound between rooms.", r: 3.7, rLabel: "R-3.7", best: "Interior walls, rooflines, attics" },
+  { swatch: "closed", title: "Closed cell foam", body: "Dense, rigid foam that also blocks air and moisture and stiffens metal-sided barns.", r: 6.5, rLabel: "R-6.5", best: "Pole barns, crawlspaces, basements" },
+  { swatch: "batt", title: "Batt insulation", body: "Fiberglass and Rockwool batts, alone or as flash-and-batt over a coat of spray foam.", r: 4, rLabel: "R-3.2 to 4.2", best: "New framing on a budget, sound walls" },
+];
+
+// size: "lg" = 2x2 tile, "wide" = 2x1 tile on the photo mosaic; captions kept to one short line
+const services = [
+  { img: svcNewHome, size: "lg", title: "New homes, open framing", body: "Spray foam or flash-and-batt before the drywall goes up." },
+  { img: barnWide, size: "wide", title: "Pole barns", body: "Closed cell foam on steel-sided barns, shops and garages." },
+  { img: svcWalls, title: "Walls", body: "Homes, additions and commercial walls." },
+  { img: svcCrawlspace, title: "Crawlspaces", body: "No more drafts, cold floors or damp." },
+  { img: svcBasement, title: "Basements", body: "Foundation walls and rim joists." },
+  { img: svcRoof, title: "EPDM roof resurfacing", body: "White silicone coat that seals and reflects heat." },
+  { img: svcRockwool, title: "Rockwool batts", body: "Fire resistant, quieter walls." },
+  { img: svcCellulose, title: "Cellulose wall blankets", body: "Dense-packed recycled fiber behind netting." },
+];
+
+// The client's list for the Services menu; About shows the same six as bullets
+const serviceMenu = [
+  { label: "Residential spray foam insulation", href: "#services" },
+  { label: "Commercial spray foam insulation", href: "#services" },
+  { label: "Agricultural buildings & pole barns", href: "#services" },
+  { label: "New construction insulation", href: "#services" },
+  { label: "Closed cell and open cell spray foam", href: "#types" },
+  { label: "Flash-and-batt insulation systems", href: "#types" },
+];
+
+// Only the real job photos that look different from each other; none of these repeat in Services
+const projects = [
+  { img: spraying, title: "Spraying a pole barn", body: "Our crew on the lift, closed cell foam on the walls." },
+  { img: houseFraming, title: "New home framing", body: "Foam in the exterior walls before drywall." },
+  { img: openBay, title: "Open-bay garage", body: "Walls foamed, ready for overhead doors." },
+  { img: shopInterior, title: "Shop interior", body: "Insulated walls under open trusses." },
+  { img: barnTrusses, title: "Wide-span pole building", body: "Every wall done, ready for the ceiling." },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name,
+  url,
+  logo: new URL(logoDark.src, Astro.site).href,
+  image: ogImage,
+  telephone: "+1-231-920-5777",
+  email,
+  description,
+  address: { "@type": "PostalAddress", addressLocality: "LeRoy", addressRegion: "MI", postalCode: "49655", addressCountry: "US" },
+  areaServed: [...towns.map((t) => `${t}, MI`), "Michigan"],
+  sameAs: [facebook],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <!-- Preview while coming-soon is the landing page: remove when this page moves to / -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1C1916" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href={logoDark.src} />
+    <Font cssVariable="--font-open-sans" preload />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="nav-bar">
+        <a class="nav-logo" href="#main" aria-label={`${name} home`}>
+          <Image src={logoWhite} alt="" width={150} densities={[1, 2]} loading="eager" />
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+                {l.href === "#services" && <ul class="sub-nav">{serviceMenu.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>}
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-call" href={`tel:${phone.tel}`}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>{phone.display}</a>
+          <a class="btn btn-red btn-sm" href="#estimate">Get a free estimate</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 1. Hero: AI-generated (Codex) installer spraying a roof deck, calm on the left for the headline, estimate form on the right -->
+      <section class="hero" aria-labelledby="hero-title">
+        <Image class="hero-bg" src={heroSpray} alt="" widths={[640, 1080, 1600, 2172]} sizes="100vw" quality={60} priority />
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Spray foam insulation for homes, barns and shops.</h1>
+            <p class="hero-sub">Family-owned in LeRoy and working across Michigan. Open cell, closed cell and batt insulation, installed by our own crew.</p>
+            <div class="btns">
+              <a class="btn btn-ghost" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+            </div>
+          </div>
+          <form class="estimate-card" id="estimate" method="post" action="/api/estimate" aria-labelledby="estimate-title">
+            <h2 id="estimate-title" class="estimate-title"><span class="pill">Get a free estimate</span></h2>
+            <div class="grid-2">
+              <label class="sr-only" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" placeholder="Name *" required />
+              <label class="sr-only" for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Phone *" required />
+              <label class="sr-only" for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Email" />
+              <label class="sr-only" for="f-town">Town</label><input id="f-town" name="town" maxlength="100" autocomplete="address-level2" placeholder="Town *" required />
+            </div>
+            <label class="sr-only" for="f-type">Project type</label>
+            <select id="f-type" name="type" required>
+              <option value="">Project type</option>
+              <option>Open cell spray foam</option>
+              <option>Closed cell spray foam</option>
+              <option>Batt or flash-and-batt</option>
+              <option>Rockwool or cellulose</option>
+              <option>EPDM roof resurfacing</option>
+              <option>Not sure yet</option>
+            </select>
+            <label class="sr-only" for="f-msg">Short description</label>
+            <textarea id="f-msg" name="message" rows="3" maxlength="2000" placeholder="Tell us about the job"></textarea>
+            <div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off" /></div>
+            <button class="btn btn-red btn-block" type="submit">Send my request</button>
+            <p class="form-status" role="status"></p>
+            <p class="form-note">Prefer to talk? Call <a href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
+          </form>
+        </div>
+        <svg class="hero-wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d={waveAlt} opacity=".45" /><path d={wave} /></svg>
+      </section>
+
+      <!-- 2. Three insulation types, right under the hero -->
+      <section class="types" id="types" aria-labelledby="types-title">
+        <div class="container">
+          <h2 id="types-title" class="types-title">Three kinds of insulation, one crew</h2>
+          <p class="types-sub">Not sure which you need? We will recommend one at your free estimate.</p>
+          <ul class="type-grid">
+            {foamTypes.map((t) => (
+              <li class="type">
+                <div class={`swatch swatch-${t.swatch}`} aria-hidden="true"></div>
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+                <dl class="type-facts">
+                  <dt>R-value per inch</dt>
+                  <dd><span class="r-bar"><span style={`width:${(t.r / 7) * 100}%`}></span></span>{t.rLabel}</dd>
+                  <dt>Best for</dt>
+                  <dd>{t.best}</dd>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Depth strip: still foam photo behind a wavy window -->
+      <div class="depth" aria-hidden="true" style={`--depth-bg:url(${depthBg});--above:var(--frost);--below:var(--frost)`}>
+        <svg class="wave wave-top" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
+        <svg class="wave wave-bottom" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
+      </div>
+
+      <!-- Services -->
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <h2 id="services-title">Services we provide</h2>
+          <p class="section-sub dark">From new home framing to pole barns, crawlspaces and rubber roofs</p>
+          <ul class="mosaic">
+            {services.map((s) => (
+              <li class={`tile ${s.size ?? ""}`}>
+                <Image src={s.img} alt="" widths={s.size === "lg" ? [640, 1000, 1280] : [400, 640, 800]} sizes={s.size ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw"} />
+                <div class="tile-caption">
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Our latest projects</h2>
+        <p class="section-sub dark">Real jobs from our crew, straight from our Facebook page</p>
+        <!-- Infinite gallery: the list is drawn twice so the loop has no seam; the copy is hidden from screen readers -->
+        <div class="marquee">
+          <ul class="marquee-track">
+            {[...projects, ...projects].map((p, i) => (
+              <li class={`tile shot${(i % projects.length) % 2 ? "" : " shot-wide"}`} aria-hidden={i >= projects.length ? "true" : undefined}>
+                <Image src={p.img} alt={i >= projects.length ? "" : `${p.title}. ${p.body}`} widths={[480, 800]} sizes="(min-width: 900px) 34vw, 80vw" />
+                <div class="tile-caption">
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div class="depth" aria-hidden="true" style={`--depth-bg:url(${depthBg});--above:var(--frost);--below:var(--white)`}>
+        <svg class="wave wave-top" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
+        <svg class="wave wave-bottom" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
+      </div>
+
+      <!-- About -->
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-img">
+          <Image src={barnGable} alt="Pole building with closed-cell foam on every wall, up into the gable" widths={[480, 768, 1024]} sizes="(min-width: 900px) 42vw, 100vw" />
+        </div>
+        <div class="about-copy">
+          <p class="kicker">About JSW Insulation</p>
+          <h2 id="about-title" class="section-title">Family owned. Locally operated. <span class="pill">Built on quality.</span></h2>
+          <p>At JSW Insulation, we’re a family-run business built on hard work, integrity, and a commitment to doing things right. We understand that your home or building is one of your biggest investments, and we take pride in helping protect it with quality insulation solutions built to last.</p>
+          <p>As a family-owned business, we believe in treating every customer like a neighbor. We’re not interested in cutting corners or rushing through a job. We believe in honest communication, dependable service, attention to detail, and standing behind the work we do.</p>
+          <p>We specialize in professional spray foam insulation and energy-efficient insulation solutions for residential, agricultural, and commercial projects. Whether it’s a new home, pole barn, garage, shop, or commercial building, we bring the equipment, experience, and attention to detail needed to get the job done right.</p>
+          <ul class="checks">{serviceMenu.map((s) => <li>{s.label}</li>)}</ul>
+          <p>Our goal is simple: help our customers create more comfortable, energy-efficient buildings with insulation solutions they can depend on for years to come.</p>
+          <p>When you choose JSW Insulation, you’re choosing a local family business that takes pride in its reputation, values its customers, and believes quality workmanship still matters. Your project matters to us because our name is on it.</p>
+          <blockquote class="quote">“We are a family business, not a product line.”</blockquote>
+          <p class="tagline">JSW Insulation. Quality Work. Honest Service. Family Values.</p>
+          <div class="about-cta">
+            <a class="btn btn-outline" href="#estimate">Get a free estimate <span aria-hidden="true">❯</span></a>
+            <span>or call <a class="accent-link" href={`tel:${phone.tel}`}>{phone.display}</a></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Credentials -->
+      <section class="trust-band" aria-label="Credentials">
+        <ul class="container">
+          <li><strong>Licensed</strong> and insured</li>
+          <li><strong>A+</strong> rating with the BBB</li>
+          <li><strong>Residential</strong> and commercial</li>
+          <li><strong>Michigan</strong> corporation</li>
+        </ul>
+      </section>
+
+      <!-- Where we work -->
+      <section class="area" id="area" aria-labelledby="area-title">
+        <div class="container">
+          <h2 id="area-title">Proudly serving communities across Michigan</h2>
+          <ul class="towns">{towns.map((t) => <li>{t}</li>)}</ul>
+          <p class="area-more">And serving throughout Michigan.</p>
+          <p class="area-call">Not sure we reach you? Call or text <a class="accent-link" href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
+        </div>
+      </section>
+
+      <!-- Leave a review -->
+      <div class="depth" aria-hidden="true" style={`--depth-bg:url(${depthBg});--above:var(--frost);--below:var(--beige)`}>
+        <svg class="wave wave-top" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
+        <svg class="wave wave-bottom" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
+      </div>
+      <section class="review-cta" aria-labelledby="review-title">
+        <div class="container">
+          <p class="review-kicker">Worked with us? Please leave a review on</p>
+          <h2 id="review-title"><span class="g">Google</span> | <span class="f">Facebook</span></h2>
+          <div class="review-badges">
+            <a class="review-badge google" href={googleProfile} rel="noopener">
+              <span>Review us on</span>
+              <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1C42.6 36.8 45 31.2 45 24.5z" /><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5a13.2 13.2 0 0 1-19.7-6.9H4.4v5.7A22 22 0 0 0 24 46z" /><path fill="#FBBC05" d="M11.7 28.2a13.2 13.2 0 0 1 0-8.4v-5.7H4.4a22 22 0 0 0 0 19.8z" /><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9 12.3-9z" /></svg>
+              <strong>Google</strong>
+            </a>
+            <a class="review-badge facebook" href={facebook} rel="noopener">
+              <span>Review us on</span>
+              <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1877F2" /><path fill="#fff" d="M26.6 46V30.4h5.2l.8-6h-6v-3.9c0-1.7.5-2.9 3-2.9h3.2v-5.4c-.6-.1-2.4-.2-4.6-.2-4.6 0-7.7 2.8-7.7 7.9v4.5h-5.2v6h5.2V46z" /></svg>
+              <strong>Facebook</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- generic Michigan map; native lazy load keeps it out of the first load -->
+      <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5790067.917122241!2d-91.5526887702885!3d44.87895317425721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4d4caa3dc7ca0411%3A0x97dd48597a62c9b3!2sMichigan%2C%20USA!5e0!3m2!1sen!2sin!4v1794793040437!5m2!1sen!2sin" title="Map of Michigan" width="600" height="450" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container foot-grid">
+        <div>
+          <Image class="foot-logo" src={logoWhite} alt="JSW Foam Insulation Inc." width={170} densities={[1, 2]} />
+          <p class="muted">Family-owned spray foam and batt insulation for homes, pole barns and commercial buildings across Michigan.</p>
+          <h3 class="foot-heading">Follow us</h3>
+          <a class="foot-social" href={facebook} rel="noopener">Facebook</a>
+        </div>
+        <div>
+          <h3 class="foot-heading">Quick links</h3>
+          <ul class="foot-links">{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          <a class="btn btn-red foot-call" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+        </div>
+        <div>
+          <h3 class="foot-heading">Company info</h3>
+          <address>
+            {name}<br />
+            LeRoy, MI 49655<br />
+            <a href={`tel:${phone.tel}`}>{phone.display}</a><br />
+            <a href={`mailto:${email}`}>{email}</a>
+          </address>
+          <h3 class="foot-heading">Hours</h3>
+          <p class="muted">Call or text to set up an estimate.</p>
+        </div>
+      </div>
+      <div class="copyright"><div class="container">© 2026 {name} · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a> · Website by <a href="https://schrader.co/" target="_blank" rel="noopener noreferrer">Schrader Web Solutions</a></div></div>
+    </footer>
+
+    <div class="mobile-bar">
+      <a href={`tel:${phone.tel}`}>Call {phone.display}</a>
+      <a href="#estimate">Free estimate</a>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
+        const set = (open) => { btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); nav.classList.toggle("open", open); };
+        btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+        nav.addEventListener("click", (e) => { if (e.target.closest("a")) { set(false); document.activeElement.blur(); } });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); if (nav.contains(document.activeElement)) document.activeElement.blur(); } });
+      })();
+    </script>
+
+    <script>
+      const form = document.querySelector<HTMLFormElement>("#estimate")!;
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      const status = form.querySelector<HTMLElement>(".form-status")!;
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const label = button.textContent;
+        button.disabled = true;
+        button.textContent = "Sending…";
+        status.textContent = "";
+        status.classList.remove("is-error");
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          });
+          const data = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+          if (!res.ok) throw new Error(data.error);
+          status.textContent = data.message ?? "Thanks! We'll be in touch soon.";
+          form.reset();
+        } catch (error) {
+          status.classList.add("is-error");
+          // fetch rejects with a TypeError when the network is down; its message means nothing to a visitor
+          status.textContent = (!(error instanceof TypeError) && (error as Error).message) || "Something went wrong. Please call us instead.";
+        } finally {
+          button.disabled = false;
+          button.textContent = label;
+        }
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --ink: #1c1916; --ink-2: #2a2622; --ink-3: #141210;
+        --frost: #e6edf3; --pine: #2f3d2c; --steel: #5c6570; --beige: #eadfcb; --accent: #ef8a6c;
+        --red: #8c2f1f; --red-dark: #6f2417;
+        --muted: #4a4f55; --white: #fff; --header-h: 72px;
+        --font: var(--font-open-sans), Arial, sans-serif;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+      body { margin: 0; font: 400 16px/1.7 var(--font); color: var(--ink); background: var(--white); padding-bottom: 60px; }
+      img { display: block; max-width: 100%; height: auto; }
+      h1, h2, h3, p, ul, ol, figure { margin: 0; }
+      ul, ol { padding: 0; list-style: none; }
+      a { color: inherit; }
+      [id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+      :focus-visible { outline: 3px solid #d9a441; outline-offset: 2px; }
+      .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--white); padding: 10px 14px; border-radius: 6px; }
+      .skip:focus { top: 8px; }
+      .accent-link { color: var(--red); font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .accent-link:hover { text-decoration: underline; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 6px; border: 2px solid transparent; font: 700 15px/1.2 var(--font); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
+      .btn-sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
+      .btn-red { background: var(--red); color: var(--white); }
+      .btn-red:hover { background: var(--red-dark); }
+      .btn-outline { border-color: var(--red); color: var(--red); background: transparent; }
+      .btn-outline:hover { background: var(--red); color: var(--white); }
+      .btn-ghost { border-color: var(--white); color: var(--white); }
+      .btn-ghost:hover { background: var(--white); color: var(--ink); }
+      .btn-block { width: 100%; }
+      .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+      .pill { display: inline-block; background: var(--red); color: var(--white); padding: 0 14px; border-radius: 8px; white-space: nowrap; }
+
+      /* header: persistent, phone and estimate always in reach */
+      .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(28, 25, 22, .92); }
+      .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); padding: 0 16px; max-width: 1280px; margin: 0 auto; }
+      .nav-logo img { width: 120px; }
+      .nav-actions { display: none; }
+      .nav-call { display: inline-flex; align-items: center; gap: 8px; color: var(--white); font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .nav-call svg { width: 16px; height: 16px; fill: currentColor; }
+      .menu-btn { width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; background: none; border: 0; cursor: pointer; }
+      .menu-btn span { display: block; width: 24px; height: 2px; background: var(--white); transition: transform .2s, opacity .2s; }
+      .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--ink); padding: 8px 16px 16px; }
+      .site-nav.open { display: block; }
+      .site-nav a { display: block; padding: 12px 4px; color: var(--white); text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+      .sub-nav a { padding: 9px 4px 9px 20px; font-size: .9rem; font-weight: 400; }
+
+      /* mobile sticky bar: call and estimate always visible */
+      .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); box-shadow: 0 -4px 16px rgba(0, 0, 0, .25); }
+      .mobile-bar a { display: grid; place-items: center; min-height: 60px; color: var(--white); font-weight: 700; text-decoration: none; }
+      .mobile-bar a + a { background: var(--red); }
+
+      /* 1. hero */
+      .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--white); padding: calc(var(--header-h) + 40px) 0 96px; background: var(--ink); }
+      .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; z-index: -3; }
+      .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(to right, rgba(20, 22, 26, .78) 0%, rgba(20, 22, 26, .45) 50%, rgba(20, 22, 26, .12) 100%); }
+      .hero-copy { max-width: 600px; }
+      .hero-grid { display: grid; gap: 32px; align-items: center; }
+      .hero-wave { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: clamp(36px, 5vw, 72px); fill: var(--frost); transform: scaleY(-1); }
+      .depth { position: relative; height: clamp(90px, 10vw, 150px); background: var(--depth-bg) center / cover fixed; }
+      @media (hover: none) { .depth { background-attachment: scroll; } } /* shortcut: touch browsers (iOS) ignore or jank on fixed backgrounds, so phones get a plain photo strip */
+      .wave { position: absolute; left: 0; width: 100%; height: clamp(18px, 2.4vw, 36px); }
+      .wave-top { top: -1px; fill: var(--above); }
+      .wave-bottom { bottom: -1px; fill: var(--below); transform: scale(-1, -1); }
+      .hero .btns { margin-top: 28px; }
+      .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); max-width: 14ch; font-weight: 800; line-height: 1.1; letter-spacing: -.015em; margin-bottom: 20px; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
+      .hero-sub { font-size: clamp(1rem, 1.8vw, 1.15rem); line-height: 1.75; max-width: 540px; border-left: 4px solid var(--red); padding-left: 16px; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+
+      /* 2. three insulation types */
+      .types { background: var(--frost); padding: 32px 0 40px; }
+      .types-title { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 800; line-height: 1.25; }
+      .types-sub { color: var(--muted); margin: 6px 0 32px; }
+      .type-grid { display: grid; gap: 36px; }
+      .type h3 { font-size: 1.25rem; font-weight: 800; margin: 18px 0 6px; }
+      .type > p { color: var(--muted); line-height: 1.6; max-width: 38ch; }
+      /* cut-away of each material, drawn in CSS so it stays crisp at any width */
+      .swatch { height: 64px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+      .swatch-open { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='40'%3E%3Cg fill='none' stroke='%23d9b54a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='34' cy='9' r='6'/%3E%3Ccircle cx='32' cy='29' r='10'/%3E%3Ccircle cx='9' cy='33' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 46px 40px, #f8e8a4; }
+      .swatch-closed { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4' fill='none' stroke='%23b8861f' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 12px 12px, #eec455; }
+      .swatch-batt { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16'%3E%3Cpath d='M0 8q7.5-7 15 0t15 0 15 0 15 0' fill='none' stroke='%23d9707f' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 60px 16px, #f6b3bc; }
+      .type-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #cdd7df; font-size: .9rem; }
+      .type-facts dt { color: var(--muted); }
+      .type-facts dd { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+      .r-bar { flex: 1; max-width: 120px; height: 8px; border-radius: 4px; background: var(--white); overflow: hidden; }
+      .r-bar span { display: block; height: 100%; background: var(--red); }
+
+      .estimate-card { background: rgba(28, 25, 22, .94); border-radius: 12px; padding: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); display: grid; gap: 10px; }
+      .estimate-title { text-align: center; line-height: 1.5; margin-bottom: 6px; }
+      .estimate-title .pill { padding: 8px 20px; border-radius: 999px; font-size: 1.15rem; font-weight: 800; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .estimate-card input, .estimate-card select, .estimate-card textarea { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #c9ced3; border-radius: 8px; font: 400 15px/1.4 var(--font); color: var(--ink); background: var(--white); }
+      .estimate-card textarea { resize: vertical; }
+      .estimate-card ::placeholder { color: #5a6066; }
+      .estimate-card .btn { margin-top: 6px; min-height: 52px; }
+      .estimate-card .btn:disabled { cursor: wait; opacity: .7; }
+      .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .form-status { font-size: 15px; font-weight: 700; color: #b9e2b0; text-align: center; }
+      .form-status:empty { display: none; }
+      .form-status.is-error { color: #ffb4a3; }
+      .form-note { font-size: 13px; color: #d3d7db; text-align: center; }
+      .form-note a { color: var(--white); white-space: nowrap; }
+
+      /* services */
+      .services { background: var(--frost); color: var(--ink); padding: 56px 0 32px; text-align: center; }
+      .services h2, .projects h2 { font-size: clamp(1.7rem, 3.6vw, 2.2rem); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+      .section-sub { color: rgba(255, 255, 255, .74); margin: 0 auto 40px; max-width: 640px; }
+      .section-sub.dark { color: var(--muted); }
+      .mosaic { display: grid; gap: 14px; grid-auto-rows: 240px; text-align: left; }
+      .tile { position: relative; border-radius: 14px; overflow: hidden; background: var(--ink); }
+      .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+      .tile:hover img { transform: scale(1.08); }
+      /* description slides up on hover; touch screens can't hover, so they always show it */
+      .tile-caption p { max-height: 0; opacity: 0; transform: translateY(10px); overflow: hidden; transition: max-height .4s, opacity .35s, transform .4s; }
+      .tile:hover .tile-caption p { max-height: 5em; opacity: 1; transform: none; }
+      @media (hover: none) { .tile-caption p { max-height: none; opacity: 1; transform: none; } }
+      .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+      .marquee-track { display: flex; gap: 14px; text-align: left; width: max-content; padding: 4px 0; animation: marquee 45s linear infinite; }
+      .marquee:hover .marquee-track { animation-play-state: paused; }
+      .shot { flex: 0 0 auto; width: clamp(260px, 30vw, 420px); height: clamp(240px, 26vw, 340px); }
+      .shot-wide { width: clamp(300px, 38vw, 540px); }
+      @keyframes marquee { to { transform: translateX(calc(-50% - 7px)); } } /* half the track plus half a gap = one full copy */
+      @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee-track { animation: none; } }
+      .tile-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 20px 18px; background: linear-gradient(transparent, rgba(12, 14, 16, .85)); color: var(--white); }
+      .tile-caption h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
+      .tile-caption p { font-size: .9rem; line-height: 1.45; color: #e2e6ea; margin-top: 4px; }
+      .tile.lg h3 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+      .tile.lg p { font-size: 1rem; }
+
+      /* projects */
+      .projects { background: var(--frost); padding: 24px 0 64px; text-align: center; }
+
+      /* about */
+      .about { display: grid; background: var(--white); }
+      .about-img img { width: 100%; height: 100%; min-height: 280px; max-height: 440px; object-fit: cover; }
+      .about-copy { padding: 48px 20px; }
+      .about-copy p { margin-bottom: 14px; color: #3a3f44; }
+      .section-title { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 800; line-height: 1.3; color: var(--ink); margin-bottom: 24px; }
+      .kicker { color: var(--red); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; margin-bottom: 8px; }
+      .checks { display: grid; gap: 8px 24px; margin: 8px 0 22px; }
+      .checks li { position: relative; padding-left: 30px; font-weight: 600; }
+      .checks li::before { content: ""; position: absolute; left: 0; top: .3em; width: 18px; height: 18px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat; }
+      .quote { margin: 26px 0 10px; padding: 4px 0 4px 18px; border-left: 4px solid var(--red); font-size: 1.3rem; font-weight: 700; font-style: italic; color: var(--ink); }
+      .tagline { font-weight: 800; color: var(--ink) !important; margin-bottom: 28px !important; }
+      .about-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; font-size: 1.1rem; }
+
+      /* credentials */
+      .trust-band { background: var(--pine); color: var(--white); padding: 28px 0; }
+      .trust-band ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; text-align: center; font-size: .95rem; }
+      .trust-band strong { display: block; font-size: 1.25rem; font-weight: 800; color: var(--white); }
+
+      /* where we work */
+      .area { padding: 64px 0; background: var(--frost); text-align: center; }
+      .area h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; line-height: 1.25; margin-bottom: 20px; }
+      .area .towns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; margin: 0 auto; }
+      .area .towns li { background: var(--white); border-radius: 999px; padding: 6px 16px; font-weight: 700; color: var(--ink); box-shadow: 0 1px 3px rgba(28, 25, 22, .1); }
+      .area-more { margin-top: 18px; font-weight: 700; color: var(--red); font-size: 1.1rem; }
+      .area-call { margin-top: 14px; color: #3a3f44; }
+      .map { display: block; width: 100%; height: 420px; border: 0; background: #d5dee6; }
+
+      /* leave a review */
+      .review-cta { padding: 48px 0 64px; text-align: center; background: var(--beige); }
+      .review-kicker { font-size: 1.25rem; font-weight: 700; }
+      .review-cta h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; margin-bottom: 36px; }
+      .review-cta .g, .review-cta .f { color: #1a5fd0; }
+      .review-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+      .review-badge { width: 170px; height: 170px; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 6px; background: var(--white); text-decoration: none; color: var(--ink); font-size: .9rem; transition: transform .25s; }
+      .review-badge:hover { transform: scale(1.06); }
+      .review-badge svg { width: 44px; height: 44px; }
+      .review-badge strong { font-size: 1.05rem; }
+      .review-badge.google { border: 6px solid #4285f4; box-shadow: 0 0 0 6px #fbbc05, 0 10px 24px rgba(0, 0, 0, .12); }
+      .review-badge.facebook { border: 6px solid #1877f2; box-shadow: 0 0 0 6px #c7d9f7, 0 10px 24px rgba(0, 0, 0, .12); }
+
+      /* footer */
+      .site-footer { background: var(--ink-2); color: var(--white); padding-top: 56px; }
+      .foot-grid { display: grid; gap: 40px; padding-bottom: 40px; }
+      .foot-logo { width: 170px; margin-bottom: 20px; }
+      .site-footer .muted { color: #c5cacf; font-size: .95rem; }
+      .foot-heading { position: relative; font-size: 1.1rem; font-weight: 700; padding-bottom: 12px; margin: 28px 0 16px; }
+      .foot-grid > div > .foot-heading:first-child { margin-top: 0; }
+      .foot-heading::after { content: ""; position: absolute; left: 0; bottom: 0; width: 36px; height: 3px; background: var(--red); }
+      .foot-social { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 6px; background: #1462c7; color: var(--white); font-weight: 700; text-decoration: none; }
+      .foot-links li a { display: block; padding: 8px 0; color: #d3d7db; text-decoration: none; }
+      .foot-links li a:hover { color: var(--white); }
+      .foot-call { margin-top: 20px; }
+      .site-footer address { font-style: normal; color: #c5cacf; line-height: 1.9; }
+      .site-footer address a { color: var(--white); }
+      .copyright { background: #0b0a09; padding: 16px 0; font-size: .85rem; color: #a3a9ae; }
+
+      @media (min-width: 640px) {
+        .mosaic { grid-template-columns: repeat(2, 1fr); }
+        .tile.lg { grid-column: span 2; grid-row: span 2; }
+        .tile.wide { grid-column: span 2; }
+        .type-grid { grid-template-columns: repeat(3, 1fr); }
+        .swatch { height: 96px; }
+        .checks { grid-template-columns: 1fr 1fr; }
+        .trust-band ul { grid-template-columns: repeat(4, 1fr); }
+        }
+      @media (min-width: 900px) {
+        :root { --header-h: 84px; }
+        body { padding-bottom: 0; }
+        .mobile-bar, .menu-btn { display: none; }
+        .nav-bar { padding: 0 32px; }
+        .nav-logo img { width: 150px; }
+        .site-nav { display: block; position: static; background: none; padding: 0; }
+        .site-nav ul { display: flex; gap: 2px; }
+        .site-nav a { border: 0; padding: 12px 12px; font-size: .95rem; }
+        .site-nav a:hover { color: var(--accent); }
+        .site-nav li { position: relative; }
+        .site-nav .sub-nav { display: none; position: absolute; top: 100%; left: 0; width: max-content; padding: 8px; background: var(--ink); border-radius: 0 0 8px 8px; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+        .site-nav li:hover > .sub-nav, .site-nav li:focus-within > .sub-nav { display: block; }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .hero { padding: calc(var(--header-h) + 64px) 0 150px; }
+
+        .about { grid-template-columns: 2fr 3fr; }
+        .about-img img { max-height: none; }
+        .about-copy { align-self: center; padding: 80px clamp(40px, 5vw, 96px); }
+        .hero-grid { grid-template-columns: 1fr 420px; gap: 48px; }
+        .types { padding: 40px 0 56px; }
+        .map { height: 480px; }
+        .foot-grid { grid-template-columns: 1.1fr 1fr 1fr; gap: 56px; }
+                }
+      @media (min-width: 1100px) { .mosaic { grid-template-columns: repeat(4, 1fr); } }
+      @media (min-width: 900px) and (max-width: 1099px) {
+        .site-nav a { padding: 12px 8px; font-size: .9rem; }
+        .nav-call { display: none; }
+      }
+    </style>
+  </body>
+</html>

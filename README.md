@@ -2,7 +2,7 @@
 
 The coming-soon site for **JSW Construction & Foam Insulation, Inc.** of Leroy, Michigan. Built with the same stack and structure as the Ivan's Stump Grinding launch page, re-skinned for JSW.
 
-**Live domain (planned):** https://www.jswinsulation.com
+**Live site:** https://jswinsulation.com (coming soon) and https://jswinsulation.com/home (full home page)
 
 ## What's included
 
@@ -50,10 +50,18 @@ Copy `.env.example` to `.env` and fill in the values. Never commit `.env`.
 | `TURSO_AUTH_TOKEN` | Yes | Turso database token |
 | `RESEND_API_KEY` | For email | Resend API key (`re_...`) |
 | `FROM_EMAIL` | For email | Verified sender, e.g. `JSW Insulation <website@jswinsulation.com>` |
-| `TO_EMAILS` | No | Comma-separated notification inboxes. Defaults to `jswfoam@gmail.com` |
-| `PUBLIC_SITE_URL` | No | Used in emails/metadata; defaults to `https://www.jswinsulation.com` |
+| `TO_EMAILS` | No | Comma-separated inboxes for signups and estimate requests. Defaults to `jswfoam@gmail.com` |
+| `PUBLIC_SITE_URL` | No | Site link in the signup email; defaults to `https://www.jswinsulation.com`. Page metadata uses `site` in `astro.config.mjs` instead |
 
-If `RESEND_API_KEY` is missing, subscribers are still saved — email sending is skipped. If Turso is missing, the form returns a polite "not configured" toast.
+If something is missing:
+
+| Missing | Signup form | Estimate form |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Saved, no email sent | Saved, no email sent |
+| Turso | Visitor sees a "not configured" message | Emailed only, not saved |
+| Both | Visitor sees a "not configured" message | Visitor is asked to call instead |
+
+**Without `RESEND_API_KEY`, nobody is told about a new estimate request.** Check the `estimate_requests` table in Turso until the key is set.
 
 Existing deployments can continue using `TURSO_DATABASE_URL`, `RESEND_FROM_EMAIL`, and `NOTIFY_EMAIL` as fallbacks.
 
@@ -92,12 +100,12 @@ CLI docs: https://docs.turso.tech/cli/installation
 
 ## 2. Set up Resend email
 
-> The Resend account and API key are being handled by the client. Until the key is added, signups still save to Turso and the site works normally — it just skips the notification email. When the key arrives, add it to the env and no code changes are needed.
+> The Resend account and API key are being handled by the client. Until the key is added, signups and estimate requests still save to Turso, but no notification email is sent, so check the database for new leads. When the key arrives, add it to the env and no code changes are needed.
 
 1. Add the client's API key at https://resend.com/api-keys.
 2. Add and verify the sender domain at https://resend.com/domains (DNS records).
 3. Set `FROM_EMAIL` to an address on a verified Resend domain.
-4. Set `TO_EMAILS` to the comma-separated inboxes that should receive signups.
+4. Set `TO_EMAILS` to the comma-separated inboxes that should receive signups and estimate requests.
 
 The app posts directly to the Resend email endpoint:
 
@@ -116,6 +124,8 @@ Docs: https://resend.com/docs
 3. Add the environment variables above in **Project → Settings → Environment Variables**.
 4. Deploy. Add `jswinsulation.com` / `www.jswinsulation.com` in Vercel → Domains and point DNS.
 5. Run the database schema against the production Turso DB if you haven't (`npm run db:init` with the production env values).
+
+After setup, every push to `main` deploys to the live site automatically.
 
 CLI alternative:
 
@@ -138,6 +148,15 @@ vercel --prod
 5. Only a genuinely new subscriber triggers a Resend notification, with `Reply-To` set to the subscriber.
 6. Duplicate signups get a friendly "already on the list" message and no extra email.
 
+## Estimate request flow
+
+1. Visitor submits the form on `/home`.
+2. Honeypot is checked (silently accepted, never stored).
+3. Name, phone, town and project type are required. Email and details are optional.
+4. The request is inserted into `estimate_requests`. Repeat requests are all kept.
+5. The owner is emailed through Resend, with `Reply-To` set to the visitor if they gave an email.
+6. The visitor sees a thank-you if either the save or the email worked. If both failed, they are asked to call.
+
 ## Images and content
 
 - Hero image: `public/images/hero-coming-soon.webp` — the client-provided insulation photo, cropped/compressed to 1600×900 WebP. The JPEG source is kept at `originals/hero-client-photo.jpg`. If a higher-resolution version arrives, replace both and keep the 16:9 crop.
@@ -150,13 +169,14 @@ vercel --prod
 ## Project structure
 
 ```text
-db/schema.sql                    Turso table + index
+db/schema.sql                    Turso tables + index
 scripts/init-db.mjs              Creates the schema from .env
 src/layouts/Base.astro           SEO, fonts, metadata, head slot
 src/layouts/Legal.astro          Privacy/Terms shell
 src/pages/index.astro            Coming-soon page + LocalBusiness JSON-LD
 src/pages/home.astro             Full home page (preview at /home)
 src/pages/api/estimate.ts        Validate → Turso + Resend notification
+src/assets/home/                 Home page photos and logos
 src/lib/server.ts                Shared env, database and email helpers
 src/pages/api/subscribe.ts       Validate → Turso → Resend notification
 src/components/coming-soon/      Hero, background, type, features, form, panel

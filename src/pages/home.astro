@@ -228,19 +228,20 @@ const jsonLd = {
       <section class="projects" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Our latest projects</h2>
         <p class="section-sub dark">Real jobs from our crew, straight from our Facebook page</p>
-        <!-- Infinite gallery: the list is drawn twice so the loop has no seam; the copy is hidden from screen readers -->
-        <div class="marquee">
-          <ul class="marquee-track">
-            {[...projects, ...projects].map((p, i) => (
-              <li class={`tile shot${(i % projects.length) % 2 ? "" : " shot-wide"}`} aria-hidden={i >= projects.length ? "true" : undefined}>
-                <Image src={p.img} alt={i >= projects.length ? "" : `${p.title}. ${p.body}`} widths={[480, 800]} sizes="(min-width: 900px) 34vw, 80vw" />
-                <div class="tile-caption">
-                  <h3>{p.title}</h3>
-                  <p>{p.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <ul class="gallery" id="gallery" tabindex="0" aria-label="Project photos">
+          {projects.map((p, i) => (
+            <li class={`tile shot${i % 2 ? "" : " shot-wide"}`}>
+              <Image src={p.img} alt="" widths={[480, 800]} sizes="(min-width: 900px) 38vw, 80vw" />
+              <div class="tile-caption">
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="gallery-nav">
+          <button type="button" data-dir="-1" aria-controls="gallery" aria-label="Previous photos"><span aria-hidden="true">❮</span></button>
+          <button type="button" data-dir="1" aria-controls="gallery" aria-label="Next photos"><span aria-hidden="true">❯</span></button>
         </div>
       </section>
 
@@ -355,6 +356,24 @@ const jsonLd = {
     </script>
 
     <script>
+      const gallery = document.querySelector<HTMLElement>("#gallery")!;
+      const arrows = document.querySelectorAll<HTMLButtonElement>(".gallery-nav button");
+      const updateArrows = () => {
+        const end = gallery.scrollWidth - gallery.clientWidth;
+        arrows[0].disabled = gallery.scrollLeft <= 1;
+        arrows[1].disabled = gallery.scrollLeft >= end - 1;
+      };
+      arrows.forEach((b) => b.addEventListener("click", () => gallery.scrollBy({ left: Number(b.dataset.dir) * gallery.clientWidth * 0.7 })));
+      gallery.addEventListener("scroll", updateArrows, { passive: true });
+      new ResizeObserver(updateArrows).observe(gallery);
+      // Lazy images inside a sideways scroller only load once visible, which shows black tiles; load them all as the gallery gets near
+      new IntersectionObserver((entries, observer) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        gallery.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+        observer.disconnect();
+      }, { rootMargin: "800px" }).observe(gallery);
+    </script>
+    <script>
       const form = document.querySelector<HTMLFormElement>("#estimate")!;
       const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
       const status = form.querySelector<HTMLElement>(".form-status")!;
@@ -459,13 +478,15 @@ const jsonLd = {
       .types { background: var(--frost); padding: 56px 0 40px; }
       .types-title { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 800; line-height: 1.25; }
       .types-sub { color: var(--muted); margin: 6px 0 32px; }
-      .type-grid { display: grid; gap: 36px; }
+      .type-grid { display: grid; gap: 20px; }
+      .type { background: var(--white); border-radius: 14px; padding: 24px; }
       .type h3 { font-size: 1.25rem; font-weight: 800; margin: 0 0 6px; }
       .type > p { color: var(--muted); line-height: 1.6; max-width: 38ch; }
-      .type-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #cdd7df; font-size: .9rem; }
+      .type-facts { display: grid; gap: 2px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #cdd7df; font-size: .9rem; }
       .type-facts dt { color: var(--muted); }
-      .type-facts dd { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
-      .r-bar { flex: 1; max-width: 120px; height: 8px; border-radius: 4px; background: var(--white); overflow: hidden; }
+      .type-facts dd + dt { margin-top: 10px; }
+      .type-facts dd { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+      .r-bar { flex: 1; max-width: 120px; height: 8px; border-radius: 4px; background: var(--frost); overflow: hidden; }
       .r-bar span { display: block; height: 100%; background: var(--red); }
 
       .estimate-card { background: rgba(28, 25, 22, .94); border-radius: 12px; padding: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); display: grid; gap: 10px; }
@@ -497,13 +518,15 @@ const jsonLd = {
       .tile-caption p { max-height: 0; opacity: 0; transform: translateY(10px); overflow: hidden; transition: max-height .4s, opacity .35s, transform .4s; }
       .tile:hover .tile-caption p { max-height: 5em; opacity: 1; transform: none; }
       @media (hover: none) { .tile-caption p { max-height: none; opacity: 1; transform: none; } }
-      .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
-      .marquee-track { display: flex; gap: 14px; text-align: left; width: max-content; padding: 4px 0; animation: marquee 45s linear infinite; }
-      .marquee:hover .marquee-track { animation-play-state: paused; }
+      /* visitors scroll it by swipe, trackpad, scrollbar, arrow keys or the buttons */
+      .gallery { display: flex; gap: 14px; overflow-x: auto; text-align: left; padding: 4px max(20px, calc((100% - 1160px) / 2)) 16px; }
+      @media (prefers-reduced-motion: no-preference) { .gallery { scroll-behavior: smooth; } }
+      .gallery-nav { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+      .gallery-nav button { width: 48px; height: 48px; border: 2px solid var(--red); border-radius: 50%; background: transparent; color: var(--red); font-size: 1.1rem; cursor: pointer; }
+      .gallery-nav button:hover:enabled { background: var(--red); color: var(--white); }
+      .gallery-nav button:disabled { opacity: .35; cursor: default; }
       .shot { flex: 0 0 auto; width: clamp(260px, 30vw, 420px); height: clamp(240px, 26vw, 340px); }
       .shot-wide { width: clamp(300px, 38vw, 540px); }
-      @keyframes marquee { to { transform: translateX(calc(-50% - 7px)); } } /* half the track plus half a gap = one full copy */
-      @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee-track { animation: none; } }
       .tile-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 20px 18px; background: linear-gradient(transparent, rgba(12, 14, 16, .85)); color: var(--white); }
       .tile-caption h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
       .tile-caption p { font-size: .9rem; line-height: 1.45; color: #e2e6ea; margin-top: 4px; }

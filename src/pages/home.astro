@@ -3,7 +3,6 @@ import { Font, Image, getImage } from "astro:assets";
 import barnGable from "../assets/home/barn-gable.jpg";
 import barnTrusses from "../assets/home/barn-trusses.jpg";
 import barnWide from "../assets/home/barn-wide.jpg";
-import foamTexture from "../assets/home/foam-texture.jpg";
 import heroSpray from "../assets/home/hero-spray.jpg";
 import houseFraming from "../assets/home/house-framing.jpg";
 import logoDark from "../assets/home/logo-dark.png";
@@ -43,17 +42,11 @@ const nav = [
 // Towns the owner listed from memory; he also serves the rest of Michigan
 const towns = ["Cadillac", "Big Rapids", "Ludington", "McBain", "Tustin", "Lakeview", "Greenville", "Sparta", "Rockford", "Grand Rapids"];
 
-// One smooth wave for section edges; the hero gets two offset copies for depth
-const wave = "M0 0H1440V22C1200 44 960 0 720 22S240 44 0 22Z";
-const waveAlt = "M0 0H1440V30C1140 2 900 46 600 26S180 4 0 30Z";
-// Still photo seen through the wave strips as the page scrolls past it
-const depthBg = (await getImage({ src: foamTexture, width: 1600, format: "webp", quality: 70 })).src;
-
 // R-values are typical industry figures per inch, not a JSW guarantee
 const foamTypes = [
-  { swatch: "open", title: "Open cell foam", body: "Soft, expanding foam that fills every gap and quiets sound between rooms.", r: 3.7, rLabel: "R-3.7", best: "Interior walls, rooflines, attics" },
-  { swatch: "closed", title: "Closed cell foam", body: "Dense, rigid foam that also blocks air and moisture and stiffens metal-sided barns.", r: 6.5, rLabel: "R-6.5", best: "Pole barns, crawlspaces, basements" },
-  { swatch: "batt", title: "Batt insulation", body: "Fiberglass and Rockwool batts, alone or as flash-and-batt over a coat of spray foam.", r: 4, rLabel: "R-3.2 to 4.2", best: "New framing on a budget, sound walls" },
+  { title: "Open cell foam", body: "Soft, expanding foam that fills every gap and quiets sound between rooms.", r: 3.7, rLabel: "R-3.7", best: "Interior walls, rooflines, attics" },
+  { title: "Closed cell foam", body: "Dense, rigid foam that also blocks air and moisture and stiffens metal-sided barns.", r: 6.5, rLabel: "R-6.5", best: "Pole barns, crawlspaces, basements" },
+  { title: "Batt insulation", body: "Fiberglass and Rockwool batts, alone or as flash-and-batt over a coat of spray foam.", r: 4, rLabel: "R-3.2 to 4.2", best: "New framing on a budget, sound walls" },
 ];
 
 // size: "lg" = 2x2 tile, "wide" = 2x1 tile on the photo mosaic; captions kept to one short line
@@ -188,7 +181,6 @@ const jsonLd = {
             <p class="form-note">Prefer to talk? Call <a href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
           </form>
         </div>
-        <svg class="hero-wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d={waveAlt} opacity=".45" /><path d={wave} /></svg>
       </section>
 
       <!-- 2. Three insulation types, right under the hero -->
@@ -199,7 +191,6 @@ const jsonLd = {
           <ul class="type-grid">
             {foamTypes.map((t) => (
               <li class="type">
-                <div class={`swatch swatch-${t.swatch}`} aria-hidden="true"></div>
                 <h3>{t.title}</h3>
                 <p>{t.body}</p>
                 <dl class="type-facts">
@@ -213,12 +204,6 @@ const jsonLd = {
           </ul>
         </div>
       </section>
-
-      <!-- Depth strip: still foam photo behind a wavy window -->
-      <div class="depth" aria-hidden="true" style={`--depth-bg:url(${depthBg});--above:var(--frost);--below:var(--frost)`}>
-        <svg class="wave wave-top" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
-        <svg class="wave wave-bottom" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
-      </div>
 
       <!-- Services -->
       <section class="services" id="services" aria-labelledby="services-title">
@@ -258,11 +243,6 @@ const jsonLd = {
           </ul>
         </div>
       </section>
-
-      <div class="depth" aria-hidden="true" style={`--depth-bg:url(${depthBg});--above:var(--frost);--below:var(--white)`}>
-        <svg class="wave wave-top" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
-        <svg class="wave wave-bottom" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
-      </div>
 
       <!-- About -->
       <section class="about" id="about" aria-labelledby="about-title">
@@ -308,10 +288,6 @@ const jsonLd = {
       </section>
 
       <!-- Leave a review -->
-      <div class="depth" aria-hidden="true" style={`--depth-bg:url(${depthBg});--above:var(--frost);--below:var(--beige)`}>
-        <svg class="wave wave-top" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
-        <svg class="wave wave-bottom" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d={wave} /></svg>
-      </div>
       <section class="review-cta" aria-labelledby="review-title">
         <div class="container">
           <p class="review-kicker">Worked with us? Please leave a review on</p>
@@ -470,33 +446,22 @@ const jsonLd = {
       .mobile-bar a + a { background: var(--red); }
 
       /* 1. hero */
-      .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--white); padding: calc(var(--header-h) + 40px) 0 96px; background: var(--ink); }
+      .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--white); padding: calc(var(--header-h) + 40px) 0 56px; background: var(--ink); }
       .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; z-index: -3; }
       .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(to right, rgba(20, 22, 26, .78) 0%, rgba(20, 22, 26, .45) 50%, rgba(20, 22, 26, .12) 100%); }
       .hero-copy { max-width: 600px; }
       .hero-grid { display: grid; gap: 32px; align-items: center; }
-      .hero-wave { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: clamp(36px, 5vw, 72px); fill: var(--frost); transform: scaleY(-1); }
-      .depth { position: relative; height: clamp(90px, 10vw, 150px); background: var(--depth-bg) center / cover fixed; }
-      @media (hover: none) { .depth { background-attachment: scroll; } } /* shortcut: touch browsers (iOS) ignore or jank on fixed backgrounds, so phones get a plain photo strip */
-      .wave { position: absolute; left: 0; width: 100%; height: clamp(18px, 2.4vw, 36px); }
-      .wave-top { top: -1px; fill: var(--above); }
-      .wave-bottom { bottom: -1px; fill: var(--below); transform: scale(-1, -1); }
       .hero .btns { margin-top: 28px; }
       .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); max-width: 14ch; font-weight: 800; line-height: 1.1; letter-spacing: -.015em; margin-bottom: 20px; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
       .hero-sub { font-size: clamp(1rem, 1.8vw, 1.15rem); line-height: 1.75; max-width: 540px; border-left: 4px solid var(--red); padding-left: 16px; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
 
       /* 2. three insulation types */
-      .types { background: var(--frost); padding: 32px 0 40px; }
+      .types { background: var(--frost); padding: 56px 0 40px; }
       .types-title { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 800; line-height: 1.25; }
       .types-sub { color: var(--muted); margin: 6px 0 32px; }
       .type-grid { display: grid; gap: 36px; }
-      .type h3 { font-size: 1.25rem; font-weight: 800; margin: 18px 0 6px; }
+      .type h3 { font-size: 1.25rem; font-weight: 800; margin: 0 0 6px; }
       .type > p { color: var(--muted); line-height: 1.6; max-width: 38ch; }
-      /* cut-away of each material, drawn in CSS so it stays crisp at any width */
-      .swatch { height: 64px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
-      .swatch-open { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='40'%3E%3Cg fill='none' stroke='%23d9b54a' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='34' cy='9' r='6'/%3E%3Ccircle cx='32' cy='29' r='10'/%3E%3Ccircle cx='9' cy='33' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 46px 40px, #f8e8a4; }
-      .swatch-closed { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4' fill='none' stroke='%23b8861f' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 12px 12px, #eec455; }
-      .swatch-batt { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16'%3E%3Cpath d='M0 8q7.5-7 15 0t15 0 15 0 15 0' fill='none' stroke='%23d9707f' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 60px 16px, #f6b3bc; }
       .type-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #cdd7df; font-size: .9rem; }
       .type-facts dt { color: var(--muted); }
       .type-facts dd { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
@@ -610,7 +575,6 @@ const jsonLd = {
         .tile.lg { grid-column: span 2; grid-row: span 2; }
         .tile.wide { grid-column: span 2; }
         .type-grid { grid-template-columns: repeat(3, 1fr); }
-        .swatch { height: 96px; }
         .checks { grid-template-columns: 1fr 1fr; }
         .trust-band ul { grid-template-columns: repeat(4, 1fr); }
         }
@@ -628,13 +592,13 @@ const jsonLd = {
         .site-nav .sub-nav { display: none; position: absolute; top: 100%; left: 0; width: max-content; padding: 8px; background: var(--ink); border-radius: 0 0 8px 8px; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
         .site-nav li:hover > .sub-nav, .site-nav li:focus-within > .sub-nav { display: block; }
         .nav-actions { display: flex; align-items: center; gap: 20px; }
-        .hero { padding: calc(var(--header-h) + 64px) 0 150px; }
+        .hero { padding: calc(var(--header-h) + 64px) 0 80px; }
 
         .about { grid-template-columns: 2fr 3fr; }
         .about-img img { max-height: none; }
         .about-copy { align-self: center; padding: 80px clamp(40px, 5vw, 96px); }
         .hero-grid { grid-template-columns: 1fr 420px; gap: 48px; }
-        .types { padding: 40px 0 56px; }
+        .types { padding: 56px 0; }
         .map { height: 480px; }
         .foot-grid { grid-template-columns: 1.1fr 1fr 1fr; gap: 56px; }
                 }

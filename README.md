@@ -142,7 +142,7 @@ vercel --prod
 
 - Hero image: `public/images/hero-coming-soon.webp` — the client-provided insulation photo, cropped/compressed to 1600×900 WebP. The JPEG source is kept at `originals/hero-client-photo.jpg`. If a higher-resolution version arrives, replace both and keep the 16:9 crop.
 - `IMAGE_PROMPTS.md` has image-generation prompts and art direction notes for future marketing images.
-- Home page images are in `src/assets/home/`. `hero-spray`, `foam-texture` and every `svc-*` file are AI-generated stand-ins until the client sends real photos.
+- Home page images are in `src/assets/home/`. `hero-spray` and every `svc-*` file are AI-generated stand-ins until the client sends real photos.
 - Phone, email, area, and hours are from public business listings — confirm with the client before launch.
 - Privacy and Terms copy is starter language; have the client review it.
 - Brand name used in the design: **JSW Insulation**; legal name in the footer: **JSW Construction & Foam Insulation, Inc.**

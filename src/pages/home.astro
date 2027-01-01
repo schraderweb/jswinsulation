@@ -3,6 +3,7 @@ import { Image, getImage } from "astro:assets";
 import barnTrusses from "../assets/home/barn-trusses.jpg";
 import barnWide from "../assets/home/barn-wide.jpg";
 import heroPhoto from "../assets/home/hero-installer.jpg";
+import heroClose from "../assets/home/hero-installer-close.jpg";
 import houseFraming from "../assets/home/house-framing.jpg";
 import jobCabin from "../assets/home/job-cabin.jpg";
 import jobPorch from "../assets/home/job-porch.jpg";
@@ -111,11 +112,11 @@ const jsonLd = {
 <Site title={title} description={description} image={heroPhoto}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
 
-      <!-- 1. Hero: AI-generated (ChatGPT) installer in the centre, foam wall behind the headline, open shop behind the glass form -->
+      <!-- 1. Hero: AI-generated (ChatGPT) installer in the centre, plain wall behind the headline, windows behind the glass form -->
       <section class="hero" aria-labelledby="hero-title">
         <Image class="hero-bg" src={heroPhoto} alt="" widths={[640, 1080, 1672]} sizes="max(100vw, 178vh)" quality={60} priority />
         <!-- phones only: the full-height crop behind the form loses the installer, so show him on top -->
-        <Image class="hero-face" src={heroPhoto} alt="" widths={[640, 1080, 1672]} sizes="(min-width: 1024px) 1px, 180vw" quality={60} />
+        <Image class="hero-face" src={heroClose} alt="" widths={[480, 780]} sizes="(min-width: 1024px) 1px, 100vw" quality={70} />
         <div class="container hero-grid">
           <div class="hero-copy">
             <h1 id="hero-title">Spray foam insulation for homes, barns and shops.</h1>

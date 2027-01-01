@@ -7,7 +7,7 @@ The coming-soon site for **JSW Construction & Foam Insulation, Inc.** of Leroy, 
 ## What's included
 
 - Coming-soon homepage with a full-width client photo, gradient overlay, service highlights, and direct contact links
-- Full home page at `/home`: unlinked and `noindex` until it replaces coming-soon at `/`
+- Full home page at `/home` and About page at `/about`: unlinked from coming-soon and `noindex` until the home page moves to `/` (then change `homePath` in `src/lib/site.ts` and drop the robots tag in `src/layouts/Site.astro`)
 - Estimate request form on `/home`, saved to Turso and emailed through Resend
 - Launch signup form with duplicate protection and a honeypot
 - Subscriber storage in **Turso** (libSQL)
@@ -161,7 +161,7 @@ vercel --prod
 
 - Hero image: `public/images/hero-coming-soon.webp` — the client-provided insulation photo, cropped/compressed to 1600×900 WebP. The JPEG source is kept at `originals/hero-client-photo.jpg`. If a higher-resolution version arrives, replace both and keep the 16:9 crop.
 - `IMAGE_PROMPTS.md` has image-generation prompts and art direction notes for future marketing images.
-- Home page images are in `src/assets/home/`. `hero-spray` and every `svc-*` file are AI-generated stand-ins until the client sends real photos.
+- Home page images are in `src/assets/home/`. `job-*` files are real jobs from the client's Facebook page (downloaded January 2027); swap in originals if the client sends them. `hero-installer` (not a real employee) and every `svc-*` file are AI-generated stand-ins until the client sends real photos. A replacement hero needs the worker in the centre, a calm left side for the headline, and nothing important on the right, where the form sits.
 - Phone, email, area, and hours are from public business listings — confirm with the client before launch.
 - Privacy and Terms copy is starter language; have the client review it.
 - Brand name used in the design: **JSW Insulation**; legal name in the footer: **JSW Construction & Foam Insulation, Inc.**
@@ -175,6 +175,10 @@ src/layouts/Base.astro           SEO, fonts, metadata, head slot
 src/layouts/Legal.astro          Privacy/Terms shell
 src/pages/index.astro            Coming-soon page + LocalBusiness JSON-LD
 src/pages/home.astro             Full home page (preview at /home)
+src/pages/about.astro            About page, linked from the home About section
+src/layouts/Site.astro           Header, footer and head for the home and About pages
+src/lib/site.ts                  Phone, email, menu links shared by those pages
+src/styles/site.css              Styles for those pages
 src/pages/api/estimate.ts        Validate → Turso + Resend notification
 src/assets/home/                 Home page photos and logos
 src/lib/server.ts                Shared env, database and email helpers

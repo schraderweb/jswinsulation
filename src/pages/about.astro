@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import jobPorch from "../assets/home/job-porch.jpg";
+import jobRoofWhite from "../assets/home/job-roof-white.jpg";
+import jobTrailer from "../assets/home/job-trailer.jpg";
+import jobVaulted from "../assets/home/job-vaulted.jpg";
+import spraying from "../assets/home/spraying.jpg";
+import Site from "../layouts/Site.astro";
+import { homePath, phone, serviceMenu } from "../lib/site";
+
+// Body copy is the client's own About text (Dec 2026), only trimmed and split up under headings
+const facts = [
+  { title: "Licensed", body: "and insured" },
+  { title: "A+ rating", body: "with the BBB" },
+  { title: "Homes and businesses", body: "residential and commercial" },
+  { title: "Michigan", body: "corporation, based in LeRoy" },
+];
+const values = ["Honest communication", "Dependable service", "Attention to detail", "Standing behind the work we do"];
+const work = [
+  { img: jobVaulted, title: "Residential", body: "New homes and additions, walls to rooflines." },
+  { img: jobPorch, title: "Agricultural", body: "Pole barns, garages and farm buildings." },
+  { img: jobRoofWhite, title: "Commercial", body: "Shops, commercial buildings and flat roofs." },
+];
+---
+
+<Site
+  title="About Us | JSW Insulation"
+  description="JSW Insulation is a family-owned spray foam and batt insulation contractor in LeRoy, Michigan. Honest communication, dependable service and work we stand behind."
+  image={spraying}
+>
+  <section class="crew-hero" aria-labelledby="page-title">
+    <Image src={spraying} alt="Our crew on a lift, spraying foam on a pole building wall" widths={[640, 1080, 1600]} sizes="100vw" priority quality={60} />
+    <div class="container">
+      <h1 id="page-title">Family owned. Locally operated. Built on quality.</h1>
+      <p>At JSW Insulation, we’re a family-run business built on hard work, integrity, and a commitment to doing things right.</p>
+    </div>
+    <ul class="buildings facts" aria-label="Credentials">
+      {facts.map((f) => <li><span><strong>{f.title}</strong>{f.body}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="story" aria-labelledby="story-title">
+    <div class="container">
+      <Image src={jobTrailer} alt="The JSW Foam Insulation trailer, with the company logo and phone number on its side" widths={[480, 800, 1100]} sizes="(min-width: 1200px) 540px, (min-width: 900px) 45vw, 100vw" quality={60} />
+      <div class="story-text">
+        <h2 id="story-title">We treat every customer like a neighbor</h2>
+        <p>We understand that your home or building is one of your biggest investments, and we take pride in helping protect it with quality insulation solutions built to last. We’re not interested in cutting corners or rushing through a job.</p>
+        <p>Our goal is simple: help our customers create more comfortable, energy-efficient buildings with insulation solutions they can depend on for years to come.</p>
+        <blockquote class="quote">“We are a family business, not a product line.”</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="beliefs" aria-labelledby="beliefs-title">
+    <div class="container">
+      <h2 id="beliefs-title">What we believe in</h2>
+      <ul class="values">{values.map((v) => <li>{v}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="work-title">Homes, barns, shops and commercial buildings</h2>
+        <p>Whatever the building, we bring the equipment, experience, and attention to detail needed to get the job done right.</p>
+      </div>
+      <ul class="work-photos">
+        {work.map((w) => (
+          <li class="tile">
+            <Image src={w.img} alt="" width={800} height={760} fit="cover" widths={[420, 800]} sizes="(min-width: 900px) 390px, 100vw" quality={60} />
+            <div class="tile-caption"><h3>{w.title}</h3><p>{w.body}</p></div>
+          </li>
+        ))}
+      </ul>
+      <ul class="checks">{serviceMenu.map((s) => <li>{s.label}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="close-cta" aria-labelledby="cta-title">
+    <div class="container">
+      <div>
+        <h2 id="cta-title">Your project matters to us because our name is on it.</h2>
+        <p>Quality work. Honest service. Family values.</p>
+      </div>
+      <div class="about-cta">
+        <a class="btn btn-red" href={`${homePath}#estimate`}>Get a free estimate</a>
+        <span>or call <a class="accent-link" href={`tel:${phone.tel}`}>{phone.display}</a></span>
+      </div>
+    </div>
+  </section>
+</Site>
